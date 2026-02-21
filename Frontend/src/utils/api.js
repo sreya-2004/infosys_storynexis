@@ -1,4 +1,4 @@
-import { auth } from '../firebase/auth';
+const auth = { currentUser: null };
 
 // Get API URL from environment variable, fallback to localhost
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';

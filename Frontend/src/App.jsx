@@ -217,9 +217,7 @@ const useCounter = (end, duration = 2000, start = 0) => {
 function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <AppContent />
-      </AuthProvider>
+      <AppContent />
     </BrowserRouter>
   );
 }

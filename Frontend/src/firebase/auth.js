@@ -1,67 +1,28 @@
-import { initializeApp } from 'firebase/app';
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged,
-  GoogleAuthProvider,
-  signInWithPopup,
-  updateProfile
-} from 'firebase/auth';
-import firebaseConfig from './config';
+// Firebase disabled for frontend-only demo
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const googleProvider = new GoogleAuthProvider();
+export const auth = null;
+export const googleProvider = null;
 
-// Auth functions
-export const signUp = async (email, password, displayName) => {
-  try {
-    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-    if (displayName) {
-      await updateProfile(userCredential.user, { displayName });
-    }
-    return userCredential.user;
-  } catch (error) {
-    throw error;
-  }
+export const signUp = async () => {
+  console.log("Firebase disabled");
 };
 
-export const signIn = async (email, password) => {
-  try {
-    const userCredential = await signInWithEmailAndPassword(auth, email, password);
-    return userCredential.user;
-  } catch (error) {
-    throw error;
-  }
+export const signIn = async () => {
+  console.log("Firebase disabled");
 };
 
 export const signInWithGoogle = async () => {
-  try {
-    const result = await signInWithPopup(auth, googleProvider);
-    return result.user;
-  } catch (error) {
-    throw error;
-  }
+  console.log("Firebase disabled");
 };
 
 export const logOut = async () => {
-  try {
-    await signOut(auth);
-  } catch (error) {
-    throw error;
-  }
+  console.log("Firebase disabled");
 };
 
-export const updateDisplayName = async (newName) => {
-  const user = auth.currentUser;
-  if (!user) throw new Error('No authenticated user');
-  await updateProfile(user, { displayName: newName });
-  return user;
+export const updateDisplayName = async () => {
+  console.log("Firebase disabled");
 };
 
-export const onAuthChange = (callback) => {
-  return onAuthStateChanged(auth, callback);
+export const onAuthChange = () => {
+  console.log("Firebase disabled");
 };
